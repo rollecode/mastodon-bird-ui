@@ -1,234 +1,183 @@
-// Notifications
-.layout-single-column,
-.layout-multiple-columns {
-  // "Your lists" view
-  .column-subheading ~ article {
-    padding-left: var(--gap-default);
-    padding-right: var(--gap-default);
-  }
+// Icon column the width of an avatar, like v4
+.notification-group {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(0, 48px) minmax(0, 1fr);
+  padding-inline: 16px;
+}
 
-  // Notifications
-  .notification-group,
-  .notification__message {
-    display: grid;
-    gap: var(--gap-default);
-    grid-template-columns: minmax(0, var(--size-avatar)) minmax(0, 1fr);
-  }
+.notification-group .notification-group__icon {
+  justify-self: end;
+  margin-right: 4px;
 
-  .notification__message {
-    height: calc(var(--gap-default) * 2);
+  .icon {
+    height: 24px;
+    margin-right: 0;
+    margin-top: 2px;
+    place-self: start end;
+    width: 24px;
   }
+}
 
-  // Make sure notification user is clickable
-  .notification__display-name {
-    position: relative;
-    z-index: 99;
-  }
+.notification-group .icon-person-add {
+  color: var(--color-accent-dark);
+}
 
-  // Hack to display notification message title on one line
-  .notification__message > span {
-    display: block;
-    margin-top: calc(var(--size-avatar-small) + 6px);
-    overflow: visible;
-  }
+// Labels line up with the post text like v4
+.notification-ungrouped__header {
+  color: var(--color-dim);
+  font-weight: 500;
+  padding-inline-start: 52px;
+}
 
-  .notification__message > span > span {
-    display: block;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
+// Mentions and replies read as plain posts, without a label on top
+.notification-ungrouped--mention {
+  padding-top: 0;
+}
 
-  .notification__message > div {
-    display: flex;
-    justify-content: flex-end;
-  }
+.notification-ungrouped--mention .notification-ungrouped__header {
+  display: none;
+}
 
-  .muted .status__avatar {
-    opacity: 1;
-  }
+// Boosts with the Bird UI boost icon
+.notification-group--reblog .notification-group__icon .icon {
+  background: var(--icon-boost-active) center / contain no-repeat;
 
-  .notification .account__avatar-overlay-base {
+  path {
     display: none;
   }
+}
 
-  .notification .account__avatar,
-  .notification .account__avatar-overlay-overlay .account__avatar,
-  .notification .account__avatar-overlay-overlay {
-    // Need to override inline styles
-    height: var(--size-avatar-small) !important;
-    min-height: var(--size-avatar-small) !important;
-    min-width: var(--size-avatar-small) !important;
-    position: absolute;
-    width: var(--size-avatar-small) !important;
+// Follow requests and filtered notifications banners in Bird UI dark
+._notifications_components_filtered_notifications_banner__lockup {
+  background: var(--color-dark);
+}
+
+// Favourites in Bird UI pink
+.notification-group--favourite .notification-group__icon {
+  color: var(--color-red);
+}
+
+// Notification post preview as dimmed text without a box like v4
+.notification-group__main ._comp_card__root {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+}
+
+// The notification row already highlights on hover
+.notification-group__main ._comp_card__root:is(:hover, :has(a:hover)) {
+  background-color: transparent;
+}
+
+.notification-group__main ._comp_card__title,
+.notification-group__main ._comp_status_quote__reply {
+  display: none;
+}
+
+// Preview text light, links in the accent like v4
+.notification-group__main ._comp_card__body {
+  color: var(--color-light-text);
+  font-size: 15px;
+  -webkit-line-clamp: 4; // v4 showed up to four lines, not two
+  line-height: 22px;
+  padding-top: 0;
+
+  p:not(:last-child) {
+    margin-bottom: 18px;
   }
 
-  .notification .status__info .status__display-name {
-    overflow: visible;
+  :is(a, strong:has(> span)) {
+    color: var(--color-accent);
+    font-weight: inherit;
   }
 
-  // Fixes: User avatars in notifications are sometimes links to my profile instead of theirs #25
-  .notification.notification-reblog .status__info .status__display-name,
-  .notification.notification-follow .status__info .status__display-name,
-  .notification-group--favourite .status__info .status__display-name,
-  .notification.notification-favourite .status__info .status__display-name {
-    pointer-events: none;
+  .emojione {
+    height: 1.3em;
+    margin: -3px 0 0;
+    width: 1.3em;
   }
+}
 
-  // Hack to show follow notification more minimal way
-  .notification.notification-admin-report .notification__report,
-  .notification.notification-admin-sign-up .account__wrapper,
-  .notification.notification-update .account__wrapper,
-  .notification.notification-follow .account__wrapper {
-    position: relative;
+// Right under the label, no link card spacing
+.notification-group__main ._comp_card__root ._comp_card__body._comp_card__clamp._comp_status_quote__body {
+  margin-block-start: 0;
+}
+
+// A single image or video shows whole within 260px, framed like in posts
+.notification-group__main ._comp_status_quote__media:not(._comp_status_image__mediaGrid) {
+  border-radius: 0;
+  max-height: none;
+
+  > ._comp_status_image__image {
+    // stylelint-disable-next-line csstools/value-no-unknown-custom-properties
+    aspect-ratio: var(--aspect);
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    max-width: none;
+    min-width: 0;
+    // stylelint-disable-next-line csstools/value-no-unknown-custom-properties
+    width: min(100%, 400px, 260px * (var(--aspect)));
   }
+}
 
-  .notification.notification-admin-report .account__avatar-overlay-overlay {
-    top: calc(-1 * calc(var(--size-avatar-small) + var(--gap-default) + 4px));
-  }
+// v4 showed only the post text: no link, collection or quoted post line below it
+.notification-group__main ._comp_card__body:not(._comp_status_quote__body) {
+  display: none;
+}
 
-  // Hack to show follow notification more minimal way
-  .notification.notification-poll .display-name,
-  .notification.notification-update .display-name__html,
-  .notification.notification-update .display-name__account,
-  .notification.notification-admin-sign-up .display-name__html,
-  .notification.notification-admin-sign-up .display-name,
-  .notification.notification-follow .display-name__html {
-    visibility: hidden;
-  }
+.notification-group__main {
+  gap: 8px;
+}
 
-  .notification.notification-update .account__avatar-wrapper,
-  .notification.notification-admin-sign-up .account__avatar-wrapper,
-  .notification.notification-follow .account__avatar-wrapper,
-  .notification .account__avatar-overlay {
-    left: calc(var(--size-avatar-small) + var(--gap-default) + 18px);
-    margin-top: calc(-1 * calc(var(--size-avatar-small) + var(--gap-default)));
-    position: absolute;
-    top: 4px;
-  }
+// v4 had no message pattern
+._comp_status__isMessage::before {
+  display: none;
+}
 
-  .notification.notification-admin-report .account__avatar-overlay {
-    margin-top: 0;
-    top: 0;
-  }
+// A line between the title and the tabs
+._comp_column_header__layout + ._comp_column_header__extraStickyContent {
+  border-top: 1px solid var(--color-border-primary);
+}
 
-  .notification.notification-status .notification__message > span {
+// Unread notifications darker instead of a left bar like v4
+.notification-group--unread,
+.notification-ungrouped--unread {
+  background-color: var(--color-dark);
+
+  &::before {
     display: none;
   }
+}
 
-  .notification.notification-follow .verified-badge,
-  .notification.notification-admin-sign-up .account__contents,
-  .notification.notification-follow .account__contents,
-  .notification.notification-follow .display-name,
-  .notification.notification-admin-sign-up .display-name + span,
-  .notification.notification-follow .display-name + span,
-  .notification-group--favourite .status__wrapper-direct .status__prepend,
-  .notification.notification-favourite .status__wrapper-direct .status__prepend,
-  .notification.notification-reblog .display-name,
-  .notification-group--favourite .display-name,
-  .notification.notification-favourite .display-name {
-    display: none;
+// Hashtag pills share that background, so tint them to stay visible
+:is(.notification-group--unread, .notification-ungrouped--unread)
+  ._comp_status__hashtags
+  > ._comp_button__base._comp_button__base:not(:hover, :focus-visible) {
+  --bg: var(--color-bg-brand-soft);
+}
+
+// The feed article around the row gives the hover shade, header included
+.notification-ungrouped article:is(:focus, :hover),
+.notification-ungrouped ._comp_card__root:is(:hover, :has(a:hover)) {
+  background-color: transparent;
+}
+
+// Follow back button styled like v4, level with the avatars
+.notification-group__main__header__wrapper {
+  align-items: center;
+
+  ._comp_button__base {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 20px;
+    min-height: 0;
+    padding: 8px 10px;
   }
 
-  // Minimal boost notification fix
-  .notification.notification-reblog .notification__message > span {
-    margin-top: calc(var(--size-avatar-small) + calc(var(--gap-default) / 2));
-  }
-
-  // Minimal follow notification fix
-  .notification.notification-follow .notification__message > span {
-    margin-top: calc(
-      calc(var(--size-avatar-small) + calc(var(--gap-default) / 2)) + 6px
-    );
-  }
-
-  .notification.notification.notification-admin-sign-up .account__relationship,
-  .notification.notification-follow .account__relationship {
-    transform: translateY(-8px);
-  }
-
-  .notification.notification-follow .account__avatar-wrapper {
-    top: 6px;
-  }
-
-  // Minimal fav notification fix
-  .notification.notification-favourite .notification__message > span {
-    margin-top: calc(var(--size-avatar-small) + calc(var(--gap-default) / 2));
-  }
-
-  // If a status content is empty and there's only attachment, remove gap
-  .notification
-    .status__content:has(.status__content__text:empty)
-    + .attachment-list {
-    margin-top: 0;
-  }
-
-  // Less space before attachments if no status content
-  .status .status__content:has(.status__content__text:empty) + .audio-player,
-  .status .status__content:has(.status__content__text:empty) + .video-player,
-  .status .status__content:has(.status__content__text:empty) + .media-gallery,
-  .detailed-status
-    .status__content:has(.status__content__text:empty)
-    + .audio-player,
-  .detailed-status
-    .status__content:has(.status__content__text:empty)
-    + .video-player,
-  .detailed-status
-    .status__content:has(.status__content__text:empty)
-    + .media-gallery:not(.compose-form__uploads) {
-    margin-top: calc(var(--gap-default) / 2);
-  }
-
-  .status__prepend {
-    padding-left: calc(var(--size-avatar) + 2px);
-  }
-
-  // In-thread reply prepends already get core's --thread-margin
-  // (https://github.com/mastodon/mastodon/pull/39521), so drop our padding there
-  // to avoid doubling the indent. Since #39554 core only adds that margin to
-  // .status__wrapper--in-thread replies, we must match the same scope, otherwise
-  // non-in-thread reply prepends lose both and hug the left edge.
-  .status__wrapper-reply.status__wrapper--in-thread .status__prepend {
-    padding-left: 0;
-  }
-
-  .notification.notification-update .account__display-name,
-  .notification.notification-follow .account__display-name {
-    display: inline-flex;
-    gap: var(--gap-default);
-    padding-left: calc(var(--size-avatar) + var(--gap-default));
-  }
-
-  // Admin reports and other admin notifications
-  .notification-admin-report .notification__report {
-    border-color: var(--color-border);
-    display: flex;
-    font-size: var(--font-size);
-    gap: 16px;
-    margin-top: 22px;
-    padding: 16px;
-    padding-left: calc(var(--size-avatar) + var(--gap-default));
-  }
-
-  .notification-admin-report .notification__report__details {
-    color: var(--color-dim);
-    font-size: var(--font-size);
-  }
-
-  .notification-admin-report .notification__report__details strong {
-    font-weight: var(--font-weight-regular);
-  }
-
-  // Revert hack for notification admin message that has no avatar visible
-  .notification-admin-report .notification__message > span {
-    display: block;
-    margin-top: calc(var(--size-avatar-small) + 4px);
-    overflow: visible;
-  }
-
-  // Hide things in notifications
-  .notification .status__relative-time,
-  .notification .status__info::before {
-    display: none;
+  ._comp_button__neutral._comp_button__tonal {
+    box-shadow: inset 0 0 0 1px var(--color-accent);
+    color: var(--color-accent);
   }
 }

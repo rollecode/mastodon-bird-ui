@@ -1,11 +1,178 @@
-### [Unreleased]
+### 5.1.0-alpha.2-2026-12-02: 2026-12-02
 
+* Fix cut-off videos and images in notifications
+* Fix suggestions covering typed text in accessible themes
+* Fix composer backdrop for Mastodon 5.0.0
+* Remove styles for elements Mastodon no longer has
+
+### 5.0.0-beta.2-2026-11-22: 2026-11-22
+
+* Fix More from row overlapping the avatar and card edge
+* Fix navigation styles for Mastodon 5.0.0-beta.2
+* Fix composer backdrop and Show media for beta.2
+* Fix huge gap below tall images
+* Remove separate focus color on account link
+* Fix New post icon size in accessible themes
+* Fix search icon overlapping the text
+* Fix composer hint icons and content warning indent
+* Fix too much space in notification count bubble
+* Change New post back to dim, full width
+* Change profile photo to larger without arrow
+* Change server name in navigation to simple logo
+* Remove lines between navigation sections
+* Fix misaligned section arrows
+* Change collapse button to minimal icon showing state
+* Fix uneven gaps beside the feed
+* Fix cramped Unfollow button in notifications
+* Fix feed jumping in Safari on macOS
+* Fix feed jumping when liking or boosting, Ref #205
+* Fix opened replies showing their parent post first
+* Match heart icon shade to other actions
+* Fix large gap above View full post
+* Fix cut-off bios on admin account cards
+* Round the discard draft dialog corners, Closes #204 (kudos to @cadusilva)
+* Fix clipped badges in the accessible themes
+
+### 5.0.0-beta.1-2026-11-09: 2026-11-09
+
+* Fix Show media off centre on portrait media, Closes #203 (kudos to @cadusilva)
+* Fix GIFs shrinking in Firefox, Closes #202 (kudos to @cadusilva)
+* Fix profile link, badge and count alignment
+* Fix clipped column titles in the accessible themes
+* Enlarge handle help text in the accessible themes
+* Fix clipped letters in quoted post links
+* Show poll text at post size in the accessible themes
+* Pad the Show post button in the accessible themes
+* Dim handles next to names in the accessible themes
+* Enlarge custom emoji in notification previews
+* Show a scroll cue in menus in the accessible themes
+* Fix broken three dots on profile buttons
+* Fix New post button contrast in the accessible themes
+* Fix tap highlights sticking on post action buttons
+* Fix jumpy scrolling and fading posts on iPhone, Closes #198
+* Fix cramped post text in the accessible themes
+* Use the dark ALT badge in notifications and quotes
+* Match notification preview text, colours and length to v4
+* Fix missing thread line under the first post in a thread
+* Keep icons in the account menu
+* Remove the empty band above the Blocked tabs
+* Space reply, boost and like 53px apart like core
+* Keep reply, boost and like in fixed places when counts change
+* Use whole-pixel line heights in posts to stop 1px shifts
+* Fix links and bold text in quoted posts
+* Show the link card author row as a centred v4 strip
+* Fix link card text cut off by the author row
+* Size link card text like v4
+* Make New post a soft pill that fills with the accent on hover
+* Size the announcement add reaction button like the reactions
+* Space quoted posts from the post text like v4
+* Show menu unread counts on the icon like v4
+* Space and weight the boost line like v4
+* Stop the thread line at the divider above the opened post like v4
+* Keep media visible in collapsed long posts like v4
+* Keep the left menu usable on short windows in the accessible themes
+* Turn the language button yellow on a likely mismatch, Ref: mastodon/mastodon#41588
+* Style hashtag bar pills that are links
+* Enlarge the character counter in the accessible themes
+* Keep settings toggles inside the menu in the accessible themes
+* Size notification labels like post text in the accessible themes
+* Tighten Follow buttons in Explore suggestions
+* Redesign composer suggestions as a compact dark list
+* Enlarge warning text in the accessible themes
+* Dim and shrink the footer links in the accessible themes
+* Fix double hover shade in feeds and notifications
+* Keep hashtag pills visible on unread notifications
+* Fix sensitive media hidden inside open content warnings, Closes #199 (kudos to @cadusilva)
+* Keep unread notification background on hover
+* Hide link and quoted post lines in notifications like v4
+* Make the follow back button compact like v4
+* Style composer hints like content warnings
+
+### 5.0.0-beta.1-2026-11-08: 2026-11-08
+
+* Add the Mastodon 5 hero image to README
+* Add left space to the mobile slide-out menu
+* Fix Messages icon showing three dots
+* Group opened post actions like the feed
+* Keep the mobile column title and menu white
+* Use one font size in the post meta line
+* Stack link cards like v4
+* Blur all overlays and round opened images
+* Keep portrait media ratio while loading
+* Give the post view v4 breathing space
+* Drop the second hover on notified posts
+* Pad the advanced view navigation
+* Stack link cards in advanced view columns
+* Show notified posts as plain text like v4
+* Make content warnings look and hide like v4
+* Use the Bird UI three dots icon everywhere
+* Keep button labels on one line
+* Start thread lines below the avatar
+* Drop the dots between post stats
+* Keep post text beside the avatar in advanced columns
+* Run thread lines on to the next reply
+* Drop the thread line under the post above the opened one
+* Accent the back link like v4
+* Give thread replies v4 breathing space
+* Outline the Explore suggestion follow buttons
+* Style the link card author like v4
+* Bring back Mark all as read
+* Show unread notifications like v4
+* Center search popouts under the field
+
+### 5.0.0-beta.1-2026-11-07: 2026-11-07
+
+* Fix install script on piped runs and reruns
+* Darken and blur the composer backdrop
+* Widen search popouts
+* Use v4 heart and more icons in the action bar
+* Group reply, boost and like on the left
+* Move reply, boost and like closer together
+* Line up notification labels with the post text
+* Fix square corners and dots on hidden media
+* Line up the boosted-by line with the post text
+* Fix a 4px offset in the boosted-by line
+* Restyle the minimized composer bar
+* Flatten the composer language picker
+* Remove the double line under notification tabs
+* Use Bird UI dark for mobile menus and notification banners
+* Fix pinned post header and View all link
+* Show View all pinned posts as plain text
+* Show Pinned before the date like v4
+* Shrink notification icons to v4 size
+* Tighten the space above boosted posts
+* Fix bookmark hover bubble position
+* Use the Bird UI boost icon in notifications
+* Tighten notification post previews like v4
+* Fix large boost icon in the media viewer
+* Keep the For you feed's own icon in navigation
+* Fix post date sticking to the handle
+* Update class names for Mastodon 5.0.0-beta.1
+* Use Mastodon's own Like burst when available
+* Rewrite the theme for Mastodon 5
+* Add Ultra accessible themes for Mastodon 5
+* Rewrite the install script for Mastodon 5
+* Remove the star, light and language variants
+* Start advanced columns from the left edge
+* Flatten dialogs to square dark panels
+* Fix Edit profile button style
+* Fix faded secondary buttons
+* Indent section headers in navigation only
+* Limit SCSS nesting depth
+* Add pre-commit stylelint hook
+* Fix small text in accessible themes
+* Even out followed hashtag paddings
+* Add high contrast support for Mastodon 5
+* Style thread replies like timeline posts
+* Bring back v4 action hover bubbles
+* Align post actions like X
+* Match v4 notification layout
 * Fix quoted video and audio alignment in post view
 * Link the CSS banner to rollecode
 * Fix duplicated CSS banner lines
 * Fix media frame wider than narrow images
 
-### 4.7.3-2026-10-11: 2026-10-11
+### 4.8.0-alpha.3-2026-10-11: 2026-10-11
 
 * Versions now follow the targeted Mastodon version
 * Show the media modal counters in white like the icons beside them

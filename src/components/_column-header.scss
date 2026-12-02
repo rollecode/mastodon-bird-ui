@@ -1,87 +1,65 @@
-// Column header, borders, box shadows
-.layout-single-column,
-.layout-multiple-columns {
-  // Column-header border
-  .column-header__collapsible {
-    border-bottom: 1px solid var(--color-border);
-    border-left: 0;
-    border-right: 0;
-  }
+// Column header like v4: 51px, 13px in from every edge, title centred vertically
+._comp_column_header__root {
+  background: var(--color-bg-primary);
+  border-bottom: 1px solid var(--color-border-primary);
+  padding-top: 0;
 
-  .column-header__collapsible,
-  .column-header__collapsible.collapsed {
-    opacity: 1;
+  &::after {
+    display: none;
   }
+}
 
-  // Has dark 1px border
-  .dismissable-banner {
-    border: 1px solid var(--color-dark);
-  }
+// The header already draws the bottom line under the tabs
+._comp_column_header__extraStickyContent .notification__filter-bar {
+  border-bottom: 0;
+}
 
-  // More subtle box-shadow for dropdown-menu
-  .search-popout,
-  .search__popout,
-  .dropdown-menu {
-    box-shadow: 2px 4px 16px rgb(0 0 0 / 1%);
-  }
+._comp_column_header__layout {
+  align-items: center;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  min-height: 50px;
+  text-align: start;
+}
 
-  // Autosuggest box shadow reset
-  .search-popout,
-  .search__popout,
-  .dropdown-menu,
-  .emoji-picker-dropdown__menu,
-  .compose-form .compose-form__warning,
-  .privacy-dropdown.active .privacy-dropdown__value,
-  .privacy-dropdown__dropdown,
-  .language-dropdown__dropdown,
-  .compose-form .autosuggest-textarea__suggestions {
-    box-shadow: none;
-  }
+// The 32px back button holds a 24px arrow, so 9px puts the arrow 13px in
+._comp_column_header__leftButton {
+  padding: 0 0 0 9px;
 
-  // Composer form warnings
-  .compose-form .compose-form__warning {
-    background-color: var(--color-dark);
-    border-color: var(--color-dark);
-    color: var(--color-light-text);
+  svg {
+    height: 24px;
+    width: 24px;
   }
+}
 
-  // Content warning placeholder
-  .compose-form .autosuggest-textarea__textarea::placeholder,
-  .compose-form .spoiler-input__input::placeholder {
-    color: var(--color-dim);
-  }
+._comp_column_header__rightButtons {
+  padding: 0 9px 0 0;
+}
 
-  // Border colors
-  .search-results__section__header,
-  ._comp_account_header__barWrapper,
-  .about__meta__divider,
-  .poll__footer,
-  .report-dialog-modal .poll__option.dialog-option,
-  .account,
-  .report-dialog-modal__container,
-  .dropdown-menu__item.edited-timestamp__history__item,
-  .dropdown-menu__container__header,
-  .compare-history-modal .report-modal__target,
-  .account__section-headline,
-  .detailed-status__action-bar,
-  .column-back-button,
-  .column-header,
-  .audio-player,
-  .video-player,
-  .media-gallery,
-  .compose-form .spoiler-input__input,
-  .compose-form__autosuggest-wrapper,
-  .compose-form__poll-wrapper,
-  .compose-form__poll-wrapper select,
-  .poll__option input[type="text"],
-  .report-dialog-modal__textarea,
-  .search__input,
-  .setting-text,
-  .dropdown-menu__separator,
-  .status,
-  .emoji-mart-search input,
-  .conversation,
-  .setting-text__wrapper {
-    border-color: var(--color-border);
+._comp_column_header__title {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 24px;
+  padding: 0 13px;
+
+  > button {
+    text-align: start;
   }
+}
+
+// Title next to a back arrow like v4's "Back" link
+$back-button: '._comp_column_header__leftButton:not(:has(path[d^="M224,128a8,8,0,0,1-8,8H40"]))';
+
+#{$back-button} + ._comp_column_header__title {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 20px;
+  padding-inline-start: 1px;
+}
+
+// The back arrow and its title in the accent colour, as in v4
+#{$back-button},
+#{$back-button} :is(a, button, svg),
+#{$back-button} + ._comp_column_header__title,
+#{$back-button} + ._comp_column_header__title * {
+  color: var(--color-accent);
 }

@@ -1,0 +1,105 @@
+body.layout-single-column,
+body.layout-multiple-columns {
+  background-color: var(--color-bg-primary);
+  color: var(--color-fg);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.ui {
+  display: flex;
+  width: 100%;
+}
+
+h4 {
+  text-transform: unset;
+}
+
+// Safari scroll anchoring jumps the feed, keep it off on iOS and macOS
+@supports (-webkit-touch-callout: none) or (font: -apple-system-body) {
+  body {
+    overflow-anchor: none;
+  }
+}
+
+article {
+  transition: background-color 0.2s, border-color 0.2s;
+
+  &:focus,
+  &:hover {
+    background-color: var(--color-light-shade);
+  }
+}
+
+// v5 nests the post article inside the feed article; one shade like v4, not two
+article article:is(:focus, :hover) {
+  background-color: transparent;
+}
+
+.focusable:focus {
+  background: var(--color-focusable-toot);
+}
+
+// The account card shades as a whole
+._feat_navigation_panel_account_menu_items__accountLink.focusable:focus {
+  background: none;
+}
+
+// Flat columns divided by borders
+._comp_columns_area__main {
+  border-inline: 1px solid var(--color-border-primary);
+}
+
+._comp_column_header__root,
+._comp_column_header__layout {
+  background: var(--color-bg-primary);
+  border-radius: 0 !important;
+}
+
+.display-name__html {
+  font-size: var(--font-size);
+}
+
+.display-name__account {
+  color: var(--color-dim);
+}
+
+.empty-column-indicator {
+  min-height: 120px;
+}
+
+.icon-button__counter {
+  font-size: 13px;
+}
+
+.error .dialog .dialog__message {
+  p,
+  h1 {
+    font-size: 20px;
+    margin-bottom: 10px;
+    text-align: left;
+  }
+
+  h1 {
+    font-weight: 600;
+  }
+}
+
+.empty-column-indicator,
+.follow_requests-unlocked_explanation {
+  background-color: transparent;
+  color: var(--color-dim);
+}
+
+.follow_requests-unlocked_explanation {
+  border-bottom-style: solid;
+  border-bottom-width: 1px;
+  border-color: var(--color-dark) var(--color-dark) var(--color-border);
+  border-radius: 0;
+  margin-left: 0;
+  margin-top: 0;
+
+  a {
+    color: var(--color-accent);
+  }
+}

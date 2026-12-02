@@ -1,74 +1,59 @@
-// Modals
-.layout-single-column,
-.layout-multiple-columns {
-  // Modal overlay
-  .modal-root__overlay {
-    // It's inlined so we have to use !important
-    background-color: var(--color-modal-overlay) !important;
-    color: var(--color-light-text) !important;
-  }
+// One darker, blurred backdrop behind every overlay
+.modal-root__overlay {
+  backdrop-filter: blur(4px);
+  background: rgb(0 0 0 / 70%) !important;
+  color: var(--color-light-text) !important;
+  opacity: 1;
+}
 
-  .modal-root__modal .display-name strong,
-  .modal-root__modal .status__content {
-    // It's inlined so we have to use !important
-    color: var(--color-light-text) !important;
-  }
+._feat_compose_trigger__modalBackground:not(._feat_compose_trigger__isMobile) {
+  backdrop-filter: blur(4px);
+  background: rgb(0 0 0 / 70%) !important;
+}
 
-  // Hide footer buttons in modals
-  .picture-in-picture .picture-in-picture__footer {
-    display: none;
-  }
+// Opened images get the same rounded corners as in the feed
+.media-modal .zoomable-image img {
+  border-radius: 16px;
+}
 
-  // Picture in picture fixes
-  .picture-in-picture .audio-player,
-  .picture-in-picture .video-player {
-    border-radius: 0 !important;
-    margin-left: 0 !important;
-  }
+._comp_modal_shell_redesign__modal {
+  background-color: var(--color-dark);
+  border: 0;
+  border-radius: 16px;
+  box-shadow: none;
+}
 
-  // Media modal footer. Core spreads oversized 24px buttons with a rounded
-  // rectangle hover; match the status action bar instead, small icons with a
-  // readable counter beside them and a round hover behind the icon, spread
-  // across the media rather than bunched at one edge.
-  .media-modal__overlay .picture-in-picture__footer {
-    display: flex;
-    justify-content: space-between;
-    overflow: visible;
-    padding: 8px 24px 12px;
-  }
+.media-modal__navigation .icon {
+  color: var(--color-light-text);
+  height: 32px;
+  width: 32px;
+}
 
-  .media-modal__overlay .picture-in-picture__footer .icon-button {
-    // It's inlined so we have to use !important
-    background-color: transparent !important;
-    gap: 6px;
-    height: 24px !important;
-    min-width: 0 !important;
-    padding: 0;
-    position: relative;
-    width: unset !important;
-  }
+// Media viewer: plain icons with a round hover, counts beside them
+.media-modal__overlay {
+  max-width: 500px;
+}
 
-  // Core drops a shadow behind every icon over media; the action bar does not
-  .media-modal__overlay .picture-in-picture__footer .icon-button .icon {
-    filter: none;
-    height: 18px;
-    min-width: 18px;
-    width: 18px;
-  }
+.media-modal__overlay .picture-in-picture__footer {
+  display: flex;
+  justify-content: space-between;
+  overflow: visible;
+  padding: 8px 24px 12px;
+}
 
-  // The counter inherits the button colour, which does not resolve to the
-  // on-media white here, so it reads dimmer than the icon beside it
-  .media-modal__overlay .picture-in-picture__footer .icon-button__counter {
-    color: var(--color-text-on-media);
-    font-size: 13px;
-    font-weight: var(--font-weight-semibold);
-  }
+.media-modal__overlay .picture-in-picture__footer .icon-button {
+  background-color: transparent !important;
+  gap: 6px;
+  height: 24px !important;
+  min-width: 0 !important;
+  padding: 0;
+  position: relative;
+  width: unset !important;
 
-  // Round hover behind the icon only, the same shape regular posts use
-  .media-modal__overlay .picture-in-picture__footer .icon-button::after {
-    background-color: rgba(96, 105, 132, 15%);
+  &::after {
+    background-color: rgb(96 105 132 / 15%);
     border-radius: 50%;
-    content: "";
+    content: '';
     height: 34px;
     left: 0;
     opacity: 0;
@@ -80,45 +65,42 @@
     z-index: -1;
   }
 
-  .media-modal__overlay .picture-in-picture__footer .icon-button:hover::after {
+  &:hover::after {
     opacity: 1;
   }
 
-  // Narrower than core's 600px so the bar tracks the media more closely
-  .media-modal__overlay {
-    max-width: 500px;
+  .icon {
+    filter: none;
+    height: 18px;
+    min-width: 18px;
+    width: 18px;
   }
+}
 
-  // Bird UI paints the boost glyph as a background, so the core path underneath
-  // has to go or both show at once. White here, since it sits over media.
-  .media-modal__overlay .picture-in-picture__footer .icon-retweet {
-    background-image: var(--icon-boost-on-media);
-    background-position: center;
-    background-repeat: no-repeat;
+.media-modal__overlay .picture-in-picture__footer ._comp_button__base {
+  color: var(--color-text-on-media);
+  font-size: 13px;
+  font-weight: 500;
+  gap: 6px;
+  min-height: 24px;
+  padding: 0;
+
+  .icon {
+    height: 18px;
+    width: 18px;
   }
+}
 
-  .media-modal__overlay .picture-in-picture__footer .icon-retweet > path {
+.media-modal__overlay .picture-in-picture__footer .icon-button__counter {
+  color: var(--color-text-on-media);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.media-modal__overlay .picture-in-picture__footer .icon-retweet {
+  background: var(--icon-boost-on-media) center no-repeat;
+
+  > path {
     display: none;
-  }
-
-  .media-modal__overlay
-    .picture-in-picture__footer
-    .icon-button.active
-    .icon-retweet {
-    background-image: var(--icon-boost-active);
-  }
-
-  // Report modal
-  .report-dialog-modal .poll__option.dialog-option > .poll__option__text {
-    display: grid;
-    gap: 6px;
-  }
-
-  // Improve modal icon size and accessibility
-  .image-loader .icon,
-  .media-modal__navigation .icon {
-    color: var(--color-light-text);
-    height: 32px;
-    width: 32px;
   }
 }
