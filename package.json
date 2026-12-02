@@ -1,6 +1,6 @@
 {
   "name": "mastodon-bird-ui",
-  "version": "5.0.0-beta.2-2026-11-22",
+  "version": "5.1.0-alpha.2-2026-12-02",
   "description": "",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
