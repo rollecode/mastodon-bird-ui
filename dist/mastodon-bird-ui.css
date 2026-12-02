@@ -1028,7 +1028,7 @@ html.no-reduce-motion ._comp_status__actions > button._comp_status__actionsButto
   display: none;
 }
 
-:root ._comp_status__actions > button._comp_button__base, :root ._comp_status__actions .status__action-bar__button-wrapper > button._comp_button__base {
+:root ._comp_status__actions > button._comp_button__base {
   --bg-hover: transparent;
   color: var(--color-dim);
   gap: 6px;
@@ -1043,7 +1043,7 @@ html.no-reduce-motion ._comp_status__actions > button._comp_status__actionsButto
   margin: 0 !important;
 }
 
-:root ._comp_status__actions > button._comp_button__base:after, :root ._comp_status__actions .status__action-bar__button-wrapper > button._comp_button__base:after {
+:root ._comp_status__actions > button._comp_button__base:after {
   content: "";
   opacity: 0;
   pointer-events: none;
@@ -1057,24 +1057,24 @@ html.no-reduce-motion ._comp_status__actions > button._comp_status__actionsButto
   left: -7.5px;
 }
 
-:root ._comp_status__actions > button._comp_button__base._comp_button__iconOnly:after, :root ._comp_status__actions .status__action-bar__button-wrapper > button._comp_button__base._comp_button__iconOnly:after {
+:root ._comp_status__actions > button._comp_button__base._comp_button__iconOnly:after {
   left: calc(50% - 17px);
 }
 
-:root ._comp_status__actions > button._comp_button__base:focus-visible:after, :root ._comp_status__actions .status__action-bar__button-wrapper > button._comp_button__base:focus-visible:after {
+:root ._comp_status__actions > button._comp_button__base:focus-visible:after {
   opacity: 1;
 }
 
-:root ._comp_status__actions > button._comp_button__base, :root ._comp_status__actions > button._comp_button__base:active, :root ._comp_status__actions > button._comp_button__base[aria-pressed="true"], :root ._comp_status__actions > button._comp_button__base[aria-expanded="true"], :root ._comp_status__actions .status__action-bar__button-wrapper > button._comp_button__base, :root ._comp_status__actions .status__action-bar__button-wrapper > button._comp_button__base:active, :root ._comp_status__actions .status__action-bar__button-wrapper > button._comp_button__base[aria-pressed="true"], :root ._comp_status__actions .status__action-bar__button-wrapper > button._comp_button__base[aria-expanded="true"] {
+:root ._comp_status__actions > button._comp_button__base, :root ._comp_status__actions > button._comp_button__base:active, :root ._comp_status__actions > button._comp_button__base[aria-pressed="true"], :root ._comp_status__actions > button._comp_button__base[aria-expanded="true"] {
   --bg: transparent;
 }
 
-:root ._comp_status__actions > button._comp_button__base svg, :root ._comp_status__actions .status__action-bar__button-wrapper > button._comp_button__base svg {
+:root ._comp_status__actions > button._comp_button__base svg {
   width: 19px;
   height: 19px;
 }
 
-:root ._comp_status__actions > button._comp_button__base ._comp_button__label, :root ._comp_status__actions .status__action-bar__button-wrapper > button._comp_button__base ._comp_button__label {
+:root ._comp_status__actions > button._comp_button__base ._comp_button__label {
   padding: 0;
   font-size: 13px;
   font-weight: 500;
@@ -1082,7 +1082,7 @@ html.no-reduce-motion ._comp_status__actions > button._comp_status__actionsButto
 }
 
 @media (hover: hover) {
-  :root ._comp_status__actions > button._comp_button__base:hover:after, :root ._comp_status__actions .status__action-bar__button-wrapper > button._comp_button__base:hover:after {
+  :root ._comp_status__actions > button._comp_button__base:hover:after {
     opacity: 1;
   }
 
@@ -1115,13 +1115,13 @@ html.no-reduce-motion ._comp_status__actions > button._comp_status__actionsButto
   display: none;
 }
 
-:root ._comp_status__actions > button:first-of-type svg, :root ._comp_status__actions > button:nth-of-type(2) svg, :root ._comp_status__actions > button:nth-of-type(5) svg, :root ._comp_status__actions > button:last-of-type svg, :root ._comp_status__actions .status__action-bar__button-wrapper svg {
+:root ._comp_status__actions > button:first-of-type svg, :root ._comp_status__actions > button:nth-of-type(2) svg, :root ._comp_status__actions > button:nth-of-type(5) svg, :root ._comp_status__actions > button:last-of-type svg {
   background-position: center;
   background-repeat: no-repeat;
   background-size: 19px 19px;
 }
 
-:root ._comp_status__actions > button:first-of-type svg path, :root ._comp_status__actions > button:nth-of-type(2) svg path, :root ._comp_status__actions > button:nth-of-type(5) svg path, :root ._comp_status__actions > button:last-of-type svg path, :root ._comp_status__actions .status__action-bar__button-wrapper svg path {
+:root ._comp_status__actions > button:first-of-type svg path, :root ._comp_status__actions > button:nth-of-type(2) svg path, :root ._comp_status__actions > button:nth-of-type(5) svg path, :root ._comp_status__actions > button:last-of-type svg path {
   display: none;
 }
 
@@ -1146,7 +1146,7 @@ html.no-reduce-motion ._comp_status__actions > button._comp_status__actionsButto
   background-image: var(--icon-bookmark-active);
 }
 
-:root ._comp_status__actions > button:last-of-type svg, :root ._comp_status__actions .status__action-bar__button-wrapper svg {
+:root ._comp_status__actions > button:last-of-type svg {
   background-image: var(--icon-more-status-action-bar);
 }
 
@@ -2172,6 +2172,7 @@ html.no-reduce-motion ._comp_status__actions > button._comp_status__actionsButto
 
 :root ._comp_status_attachments__galleryWrapper .media-gallery {
   border-radius: 16px;
+  max-height: 430px;
   overflow: hidden;
 }
 
@@ -2212,10 +2213,6 @@ html.no-reduce-motion ._comp_status__actions > button._comp_status__actionsButto
 :root ._comp_status_attachments__galleryWrapper._comp_status_attachments__galleryWrapperAspectForce {
   aspect-ratio: auto;
   max-height: none;
-}
-
-:root ._comp_status_attachments__galleryWrapper :is(.media-gallery, .media-video) {
-  max-height: 430px;
 }
 
 :root .media-gallery .media-gallery__actions.media-gallery__actions {

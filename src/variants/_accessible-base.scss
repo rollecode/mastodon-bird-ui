@@ -307,13 +307,6 @@
         radial-gradient(farthest-side at 50% 100%, rgb(255 255 255 / 70%), transparent) bottom / 100% 20px no-repeat scroll;
       scrollbar-width: auto;
     }
-
-    .media-gallery__alt__popover p {
-      color: var(--color-fg);
-      font-size: var(--font-size);
-      line-height: 1.2;
-      white-space: pre-line;
-    }
   }
 
   @media (width <= 700px) {

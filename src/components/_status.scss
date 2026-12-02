@@ -118,8 +118,7 @@ a._comp_status_header__nameLink {
 }
 
 // Action bar like v4: 19px icons, dim counters, round hover bubble
-._comp_status__actions > button._comp_button__base,
-._comp_status__actions .status__action-bar__button-wrapper > button._comp_button__base {
+._comp_status__actions > button._comp_button__base {
   --bg-hover: transparent;
   color: var(--color-dim);
   font-size: 13px;
@@ -218,8 +217,7 @@ a._comp_status_header__nameLink {
 ._comp_status__actions > button:nth-of-type(1) svg,
 ._comp_status__actions > button:nth-of-type(2) svg,
 ._comp_status__actions > button:nth-of-type(5) svg,
-._comp_status__actions > button:last-of-type svg,
-._comp_status__actions .status__action-bar__button-wrapper svg {
+._comp_status__actions > button:last-of-type svg {
   background-position: center;
   background-repeat: no-repeat;
   background-size: 19px 19px;
@@ -250,8 +248,7 @@ a._comp_status_header__nameLink {
   background-image: var(--icon-bookmark-active);
 }
 
-._comp_status__actions > button:last-of-type svg,
-._comp_status__actions .status__action-bar__button-wrapper svg {
+._comp_status__actions > button:last-of-type svg {
   background-image: var(--icon-more-status-action-bar);
 }
 

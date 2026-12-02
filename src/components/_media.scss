@@ -85,6 +85,7 @@ canvas[class='media-gallery__preview'],
 // One rounded, bordered frame around the gallery; no inner corners
 ._comp_status_attachments__galleryWrapper .media-gallery {
   border-radius: 16px;
+  max-height: 430px;
   overflow: hidden;
 }
 
@@ -137,11 +138,6 @@ canvas[class='media-gallery__preview'],
 ._comp_status_attachments__galleryWrapper._comp_status_attachments__galleryWrapperAspectForce {
   aspect-ratio: auto;
   max-height: none;
-}
-
-// The loading placeholders need the same cap
-._comp_status_attachments__galleryWrapper :is(.media-gallery, .media-video) {
-  max-height: 430px;
 }
 
 // Hide pill top right, ALT tag bottom left, as in v4
