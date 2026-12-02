@@ -147,6 +147,9 @@ The following instances have enabled Mastodon Bird UI for their users, based on 
 | [c.im](https://c.im)                                                     | Site theme                | Mastodon Bird UI | 2000+          | No          |
 | [datasci.social](https://datasci.social)                                 | Custom CSS                | Mastodon Bird UI | 80+            | Yes         |
 | [billys.mom](https://billys.mom)                                         | Custom CSS                | N/A              | 10+            | Yes         |
+| [gayfr.social](https://gayfr.social/explore)                             | Site theme                | Mastodon Bird UI | 230+           | No          |
+| [circlewithadot.net](https://mastodon.circlewithadot.net)                | Custom CSS                | Mastodon Bird UI | 3              | Yes         |
+| [erica.moe](https://erica.moe)                                           | Site theme                | Mastodon Bird UI | 20+            | Yes         |
 
 ## Installation for Mastodon instance admins
 
