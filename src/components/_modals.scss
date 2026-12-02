@@ -1,14 +1,14 @@
 // One darker, blurred backdrop behind every overlay
-.modal-root__overlay,
-.drawer__backdrop,
-._feat_compose_trigger__showing[data-fullscreen='false']::before {
+.modal-root__overlay {
   backdrop-filter: blur(4px);
   background: rgb(0 0 0 / 70%) !important;
+  color: var(--color-light-text) !important;
   opacity: 1;
 }
 
-.modal-root__overlay {
-  color: var(--color-light-text) !important;
+._feat_compose_trigger__modalBackground:not(._feat_compose_trigger__isMobile) {
+  backdrop-filter: blur(4px);
+  background: rgb(0 0 0 / 70%) !important;
 }
 
 // Opened images get the same rounded corners as in the feed

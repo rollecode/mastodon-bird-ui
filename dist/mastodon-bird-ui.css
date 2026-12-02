@@ -2744,14 +2744,16 @@ html.no-reduce-motion ._comp_status__actions > button._comp_status__actionsButto
   color: var(--color-accent);
 }
 
-:root .modal-root__overlay, :root .drawer__backdrop, :root ._feat_compose_trigger__showing[data-fullscreen="false"]:before {
+:root .modal-root__overlay {
   backdrop-filter: blur(4px);
   opacity: 1;
+  color: var(--color-light-text) !important;
   background: #000000b3 !important;
 }
 
-:root .modal-root__overlay {
-  color: var(--color-light-text) !important;
+:root ._feat_compose_trigger__modalBackground:not(._feat_compose_trigger__isMobile) {
+  backdrop-filter: blur(4px);
+  background: #000000b3 !important;
 }
 
 :root .media-modal .zoomable-image img {
