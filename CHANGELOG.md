@@ -1,4 +1,4 @@
-### 5.1.0-alpha.2-2026-12-02: 2026-12-02
+### 5.0.0-2026-12-02: 2026-12-02
 
 * Fix cut-off videos and images in notifications
 * Fix suggestions covering typed text in accessible themes
