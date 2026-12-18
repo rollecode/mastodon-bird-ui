@@ -878,10 +878,10 @@ html.no-reduce-motion ._comp_status__actions > button._comp_status__actionsButto
 }
 
 :root ._comp_column_header__layout {
+  min-height: unset;
   text-align: start;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  min-height: 50px;
 }
 
 :root ._comp_column_header__leftButton {
@@ -898,7 +898,7 @@ html.no-reduce-motion ._comp_status__actions > button._comp_status__actionsButto
 }
 
 :root ._comp_column_header__title {
-  padding: 0 13px;
+  padding: 0;
   font-size: 20px;
   font-weight: 700;
   line-height: 24px;
