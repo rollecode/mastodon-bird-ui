@@ -880,12 +880,16 @@ html.no-reduce-motion ._comp_status__actions > button._comp_status__actionsButto
 :root ._comp_column_header__layout {
   min-height: unset;
   text-align: start;
+  border-top: 0;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
+  column-gap: 0;
+  padding: 9px 13px;
 }
 
 :root ._comp_column_header__leftButton {
-  padding: 0 0 0 9px;
+  margin-inline-end: 8px;
+  padding: 0;
 }
 
 :root ._comp_column_header__leftButton svg {
@@ -894,7 +898,7 @@ html.no-reduce-motion ._comp_status__actions > button._comp_status__actionsButto
 }
 
 :root ._comp_column_header__rightButtons {
-  padding: 0 9px 0 0;
+  padding: 0;
 }
 
 :root ._comp_column_header__title {

@@ -16,14 +16,17 @@
 
 ._comp_column_header__layout {
   align-items: center;
+  border-top: 0;
+  column-gap: 0;
   grid-template-columns: auto minmax(0, 1fr) auto;
   min-height: unset;
+  padding: 9px 13px;
   text-align: start;
 }
 
-// The 32px back button holds a 24px arrow, so 9px puts the arrow 13px in
 ._comp_column_header__leftButton {
-  padding: 0 0 0 9px;
+  margin-inline-end: 8px;
+  padding: 0;
 
   svg {
     height: 24px;
@@ -32,7 +35,7 @@
 }
 
 ._comp_column_header__rightButtons {
-  padding: 0 9px 0 0;
+  padding: 0;
 }
 
 ._comp_column_header__title {
