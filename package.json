@@ -46,6 +46,9 @@
     "stylelint-order": "^6.0.3",
     "stylelint-value-no-unknown-custom-properties": "^6.1.0"
   },
+  "overrides": {
+    "@lezer/lr": "1.4.13"
+  },
   "lint-staged": {
     "src/**/*.scss": "stylelint"
   }

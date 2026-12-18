@@ -2,6 +2,7 @@
 
 * Fix bloated column headers on Mastodon 5.1
 * Fix uneven column header spacing
+* Fix CSS build failing on GitHub
 
 ### 5.1.0-alpha.2-2026-12-02: 2026-12-02
 
